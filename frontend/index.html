@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RoleFit - Home</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>RoleFit</h1>
+  <nav>
+    <button onclick="location.href='index.html'">Home</button>
+    <button onclick="location.href='list.html'">Candidates</button>
+    <button onclick="location.href='dashboard.html'">Dashboard</button>
+    <button onclick="location.href='history.html'">History</button>
+    <button onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="form-card">
+    <h2>Candidate Entry</h2>
+
+    <input id="name" placeholder="Name">
+    <input id="email" placeholder="Email">
+    <input id="qualification" placeholder="Qualification">
+    <input id="jobRole" placeholder="Job Role">
+    <input id="experience" placeholder="Experience">
+    <input id="age" placeholder="Age">
+    <input id="dob" type="date">
+    <input id="skills" placeholder="Skills">
+
+    <button onclick="categorizeCandidate()">Categorize</button>
+    <button onclick="newJobRole()">New Job Role</button>
+
+    <h3 id="result"></h3>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
